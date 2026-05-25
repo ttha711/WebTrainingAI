@@ -1,0 +1,1607 @@
+export const claude104Lessons = [
+  {
+    id: "claude-projects-intro",
+    title: {
+      en: "1.5.1. Introduction to Projects",
+      vi: "1.5.1. Giới thiệu về Projects"
+    },
+    content: {
+      en: `### Introduction to Projects
+Estimated time: 10 minutes
+
+#### Learning objectives
+By the end of this lesson, you will be able to:
+- Explain what projects are and when to use them
+- Identify how projects solve context repetitive fatigue
+- Recognize key differences between projects and normal chats
+
+---
+
+#### Key takeaways
+- **Projects are self-contained workspaces** with their own memory, chat histories, knowledge bases, and customized instructions.
+- **Projects solve context fatigue.** Instead of copy-pasting the same instructions or files for every new chat, you upload them once to the project.
+- **Project instructions and knowledge are inherited** by all conversations started within that project.
+
+---
+
+#### What are Projects?
+Projects are ideal for storing knowledge Claude should reference, organizing related chats around a specific topic or work area, and collaborating with team members who need access to the same shared context.
+
+#### When to use Projects
+Consider creating a project when you have a workflow with:
+- **Reference materials you'll use repeatedly** (structural codes, AutoCAD drawing checklists, client design specs)
+- **Consistent requirements for how Claude should respond** (engineering design standards, structural calculation templates, standard symbols)
+- **Team collaboration needs** where structural engineers, architects, and BIM coordinators must work from the same shared foundation`,
+      vi: `### 1.5.1. Giới thiệu về Projects
+Thời gian ước tính: 10 phút
+
+#### Mục tiêu học tập
+Sau bài này, bạn sẽ có thể:
+- ✅ Giải thích Projects là gì và khi nào nên dùng
+- ✅ Hiểu cách Projects giải quyết sự mệt mỏi của việc lặp ngữ cảnh
+- �#### Mở đầu: Sự mệt mỏi của việc lặp context
+Hình dung một tuần của một Kỹ sư kết cấu chính tại công ty tư vấn thiết kế xây dựng.
+- **Thứ 2, 9:00 AM — Chat mới:** "Tôi là kỹ sư kết cấu chính đang thiết kế móng cho công trình Landmark. Quy chuẩn áp dụng là TCVN 5574:2018 cho bê tông cốt thép. Hãy tính toán..."
+- **Thứ 3, 2:00 PM — Chat mới:** "Tôi là kỹ sư kết cấu chính đang thiết kế móng..." (paste lại đoạn 150 từ tiêu chuẩn)
+- **Thứ 4, 11:00 AM — Chat mới:** "Tôi là kỹ sư kết cấu chính..." (paste lại)
+- **Thứ 6, 3:00 PM — Paste lại.** Lần thứ 5 trong tuần.
+
+Mỗi lần mở chat mới, bạn phải paste lại 150 từ context hoặc quy chuẩn. Lần nào quên là Claude trả lời theo tiêu chuẩn Mỹ (ACI) hoặc tiêu chuẩn châu Âu (Eurocode) thay vì tiêu chuẩn Việt Nam (TCVN)!
+Cuối tuần bạn tính: 5 lần × 2 phút = 10 phút "paste context" chỉ trong một tuần. Chưa kể 5 lần upload lại cùng tài liệu TCVN PDF nặng hàng chục MB — mỗi lần mất thời gian đợi upload.
+1 năm = 520 phút = hơn 8 giờ chỉ để copy-paste context lặp. Và đó là chưa tính đến áp lực tinh thần.
+
+Đây là lúc bạn cần Projects.
+
+---
+
+#### Projects là gì?
+Project = workspace chuyên dụng với bộ nhớ vĩnh viễn (persistent memory), kho tri thức (knowledge base), và chỉ dẫn tùy chỉnh (custom instructions).
+Nghĩa là:
+- Lịch sử chat (chat histories) riêng cho dự án này, không lẫn với các công việc khác
+- Tài liệu (documents) bạn tải lên 1 lần → dùng được trong mọi chat của project
+- Chỉ dẫn (instructions) bạn thiết lập 1 lần → tự động áp dụng cho mọi chat trong project
+- (Team/Enterprise) Chia sẻ với đồng nghiệp — các kỹ sư kết cấu và kiến trúc sư cùng làm việc trên một nền tảng ngữ cảnh
+
+---
+
+#### Khi nào dùng Projects?
+Projects xứng đáng đầu tư setup khi bạn có quy trình làm việc thường xuyên (ongoing workflow), không phải câu hỏi một lần (one-off question).
+**3 dấu hiệu bạn cần Project:**
+1. **Tài liệu tham khảo dùng đi dùng lại:** Tiêu chuẩn thiết kế (TCVN), CAD standards, quy chuẩn phòng cháy chữa cháy (QCVN 06), hồ sơ khảo sát địa chất.
+2. **Yêu cầu nhất quán về cách Claude phản hồi:** Luôn tính toán hệ số an toàn lớn hơn 1.2, luôn dẫn chiếu số hiệu điều khoản trong TCVN, luôn sử dụng thuật ngữ chuyên ngành xây dựng Việt Nam.
+3. **Cộng tác nhóm:** Kiến trúc sư, kỹ sư kết cấu và kỹ sư cơ điện (MEP) cần làm việc trên cùng một nền tảng tri thức thiết kế.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 5.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Introduction to Projects</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Dedicated workspaces with persistent memory, custom instructions, and dedicated knowledge bases.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">The Context Fatigue Problem</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Pasting the same instructions, guidelines, and context files into every new chat costs hours and cognitive load.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Without Projects</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Copy-pasting guidelines on every prompt. Claude outputs inconsistent style if you forget to paste context.</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ With Projects</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Upload once. Every conversation started inside the project automatically inherits your guidelines and documents.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Key Elements of a Project</h3>
+  <div class="grid grid-cols-3 gap-3 pt-2 text-slate-700">
+    <div class="p-3 bg-amber-500/5 border border-amber-550/10 rounded-xl">
+      <span class="text-lg">📁</span>
+      <h4 class="text-xs font-bold mt-1 text-amber-850">Knowledge Base</h4>
+      <p class="text-[10px] text-slate-600 font-light mt-0.5">Upload specs, guides, or data files once.</p>
+    </div>
+    <div class="p-3 bg-blue-500/5 border border-blue-550/10 rounded-xl">
+      <span class="text-lg">📝</span>
+      <h4 class="text-xs font-bold mt-1 text-blue-850">Custom Rules</h4>
+      <p class="text-[10px] text-slate-600 font-light mt-0.5">Configure Claude's style, output templates, and constraints.</p>
+    </div>
+    <div class="p-3 bg-indigo-500/5 border border-indigo-550/10 rounded-xl">
+      <span class="text-lg">💬</span>
+      <h4 class="text-xs font-bold mt-1 text-indigo-850">Isolated Chats</h4>
+      <p class="text-[10px] text-slate-600 font-light mt-0.5">Keep discussions organized without leaking topics.</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 5.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Giới thiệu về Projects</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Không gian làm việc chuyên dụng tích hợp sẵn bộ nhớ tri thức, chỉ dẫn tùy chỉnh và các đoạn chat riêng biệt.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Vấn đề: Mệt mỏi vì lặp ngữ cảnh</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Việc sao chép đi sao chép lại cùng một chỉ dẫn, tài liệu hướng dẫn vào mỗi đoạn chat mới gây tốn thời gian và mệt mỏi tinh thần.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Khi không có Projects</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Copy-paste luật ở mỗi câu lệnh. Văn phong không nhất quán nếu lỡ quên không paste.</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Khi sử dụng Projects</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Tải lên một lần duy nhất. Mọi cuộc trò chuyện trong dự án sẽ tự động thừa hưởng dữ liệu và chỉ dẫn.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Ba Trụ Cột của Project</h3>
+  <div class="grid grid-cols-3 gap-3 pt-2 text-slate-700">
+    <div class="p-3 bg-amber-500/5 border border-amber-550/10 rounded-xl">
+      <span class="text-lg">📁</span>
+      <h4 class="text-xs font-bold mt-1 text-amber-850">Kho tri thức</h4>
+      <p class="text-[10px] text-slate-600 font-light mt-0.5">Tải lên spec, tài liệu hướng dẫn hoặc file dữ liệu.</p>
+    </div>
+    <div class="p-3 bg-blue-500/5 border border-blue-550/10 rounded-xl">
+      <span class="text-lg">📝</span>
+      <h4 class="text-xs font-bold mt-1 text-blue-850">Luật tùy chỉnh</h4>
+      <p class="text-[10px] text    content: {
+      en: `### Creating and Setting Up Projects
+Estimated time: 10 minutes
+
+#### Step 1: Set up your project
+1. Hover over the left sidebar and click "Projects," or navigate directly to \`claude.ai/projects\`.
+2. Click "+ New Project" in the upper right corner.
+3. Give your project a descriptive name (e.g., "Landmark Tower Structural Design" or "Company Architectural Standards").
+4. Add a brief description of what you're working on. While Claude doesn't see this description directly, it helps you and your teammates understand the project's purpose.
+5. Choose your visibility settings: keep it private or share with your organization.
+
+---
+
+#### Step 2: Build your knowledge base
+Your project's knowledge base is where you upload documents that Claude should reference. You'll find the files menu on the right side of your project's main page.
+
+Click the "+" button to add content. You can upload various file types including PDF, DOCX, CSV, TXT, HTML, and more. You can also connect to Google Drive to link documents directly.
+
+**What to upload:**
+- Reference documents (structural standards, design checklists, standard details)
+- Background materials (soil investigation reports, wind tunnel test data, RFI logs)
+- Examples of work you want Claude to emulate (past calculation reports)
+- Technical documentation or specifications
+
+*Pro tip: Name your files descriptively.* Claude uses file names to understand and retrieve the right information, so \`TCVN-2737-2023-Wind-Loads.pdf\` is more helpful than \`document1.pdf\`.
+
+---
+
+#### How projects handle large knowledge bases (RAG)
+When your project knowledge approaches the context window limit, Claude seamlessly enables **Retrieval Augmented Generation (RAG)** mode.
+- Instead of loading all project content into memory at once, Claude intelligently searches and retrieves only the most relevant information needed to answer your questions.
+- This expands your project's capacity by up to 10x while maintaining response quality.
+- You'll see a visual indicator when your project is RAG-enabled, but the experience feels the same.`,
+      vi: `### 1.5.2. Tạo và Thiết lập Project
+Thời gian ước tính: 10 phút
+
+#### Bước 1: Setup project
+1. Hover sidebar trái → click "Projects", hoặc navigate trực tiếp tới \`claude.ai/projects\`
+2. Click "+ New Project" ở góc trên bên phải
+3. Đặt tên project gợi nhớ:
+   - ✅ "Thiết kế kết cấu Landmark Tower"
+   - ✅ "Tiêu chuẩn Kiến trúc Công ty"
+   - ❌ "My project"
+   - ❌ "Project 1"
+4. Thêm description: mô tả ngắn bạn đang làm gì. Mô tả này giúp bạn và teammates hiểu mục đích project.
+5. Chọn visibility: Private (chỉ bạn thấy) hoặc Public để share với organization.
+
+---
+
+#### Bước 2: Build knowledge base
+Knowledge base là nơi bạn upload documents Claude reference. Files menu ở bên phải project main page.
+
+**Cách upload:** Click "+" button, tải lên PDF, DOCX, CSV, TXT, HTML, MD, v.v. Hoặc liên kết trực tiếp với Google Drive.
+
+**Upload gì?**
+- Reference documents (Quy chuẩn thiết kế, tiêu chuẩn TCVN, CAD standards)
+- Background materials (Báo cáo địa chất, dữ liệu đo đạc hầm gió, biên bản họp thiết kế)
+- Examples để Claude làm theo (thuyết minh tính toán mẫu đã được duyệt)
+- Technical documentation (Hồ sơ năng lực nhà cung cấp vật liệu, spec kỹ thuật dự án)
+
+*Pro tip: Đặt tên file rõ ràng.* Claude dùng tên file để tìm kiếm thông tin:
+- ❌ \`document1.pdf\` → ✅ \`TCVN-2737-2023-Wind-Loads.pdf\`
+- ❌ \`notes.docx\` → ✅ \`2026-05-25-Design-Coordination-Meeting.docx\`
+
+---
+
+#### Cơ chế retrieval — RAG khi database dự án lớn
+Khi lượng tài liệu upload quá lớn vượt quá giới hạn bộ nhớ ngữ cảnh, Claude tự động kích hoạt **Retrieval Augmented Generation (RAG)**.
+- **Small project** (< 5 files, < 100 pages) → Standard Mode. Load toàn bộ tài liệu vào bộ nhớ tức thời.
+- **Large project** (> 20 files hoặc 500+ pages) → Auto RAG Mode. Tự động tìm kiếm phân đoạn thông tin phù hợp nhất trước khi trả lời.
+- Claude tự chuyển đổi chế độ, chất lượng câu trả lời vẫn được đảm bảo nhờ bộ máy tìm kiếm thông minh.
+- *Mẹo:* Chỉ rõ tên tài liệu trong chat để Claude tìm nhanh hơn: "Dựa vào báo cáo địa chất Landmark Tower, lớp đất thứ 3 có chiều dày bao nhiêu?"`,ame để retrieve thông tin:
+- ❌ \`document1.pdf\` → ✅ \`Q4-2025-Brand-Guidelines-v2.pdf\`
+- ❌ \`notes.docx\` → ✅ \`2026-01-15-ProductLaunchMeeting-Notes.docx\`
+
+---
+
+#### Cơ chế retrieval — RAG khi knowledge base lớn
+Khi lượng tài liệu upload quá lớn vượt quá context window limit, Claude tự động kích hoạt **Retrieval Augmented Generation (RAG)**.
+- **Small project** (< 5 files, < 100 pages) → Standard Mode. Load toàn bộ tài liệu vào bộ nhớ tức thời.
+- **Large project** (> 20 files hoặc 500+ pages) → Auto RAG Mode. Tự động tìm kiếm phân đoạn thông tin phù hợp nhất trước khi trả lời.
+- Claude tự chuyển đổi chế độ, chất lượng câu trả lời vẫn được đảm bảo nhờ bộ máy tìm kiếm thông minh.
+- *Mẹo:* Chỉ rõ tên tài liệu trong chat để Claude tìm nhanh hơn: "Dựa vào Q3 Sales Report, các regions underperforming là gì?"`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 5.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Creating & Building Projects</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Step-by-step setup of your custom environment, from workspace naming to document ingestion.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Workspace File Guidelines</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Name your files descriptively. Claude uses filenames and proximity to find relevant information.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Poor Naming</h4>
+      <ul class="list-disc pl-4 mt-1 text-[11px] text-slate-600 space-y-0.5">
+        <li><code>document_final.pdf</code></li>
+        <li><code>report1.xlsx</code></li>
+        <li><code>notes.txt</code></li>
+      </ul>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Descriptive Naming</h4>
+      <ul class="list-disc pl-4 mt-1 text-[11px] text-slate-600 space-y-0.5">
+        <li><code>TCVN-2737-2023-Wind-Loads.pdf</code></li>
+        <li><code>Landmark-Rebar-Schedule.xlsx</code></li>
+        <li><code>2026-05-25-Design-Coordination.txt</code></li>
+      </ul>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Scaling Knowledge with Auto-RAG</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Claude scales dynamically when your file uploads exceed memory limits, switching to search-on-demand mode.</p>
+  <div class="grid grid-cols-2 gap-3 text-slate-700 text-xs font-light">
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+      <h4 class="font-bold text-slate-800">Standard Mode</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Loads all files in context. Best for small projects (< 5 files, < 100 pages).</p>
+    </div>
+    <div class="p-3 rounded-xl bg-violet-50 border border-violet-100">
+      <h4 class="font-bold text-violet-800">Auto RAG Mode</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Searches & retrieves relevant chunks. Expands capacity up to 10x with zero quality loss.</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 5.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Tạo & Thiết lập Project</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Các bước thiết lập không gian làm việc chuyên biệt, từ việc đặt tên đến việc nạp tài liệu khoa học.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Quy tắc đặt tên file trong Project</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Đặt tên file mô tả chi tiết. Claude sử dụng tên file và khoảng cách thông tin để tìm kiếm ngữ cảnh.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Đặt tên cẩu thả</h4>
+      <ul class="list-disc pl-4 mt-1 text-[11px] text-slate-600 space-y-0.5">
+        <li><code>document_final.pdf</code></li>
+        <li><code>report1.xlsx</code></li>
+        <li><code>notes.txt</code></li>
+      </ul>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Đặt tên rõ ràng</h4>
+      <ul class="list-disc pl-4 mt-1 text-[11px] text-slate-600 space-y-0.5">
+        <li><code>TCVN-2737-2023-Wind-Loads.pdf</code></li>
+        <li><code>Landmark-Rebar-Schedule.xlsx</code></li>
+        <li><code>2026-05-25-Design-Coordination.docx</code></li>
+      </ul>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b b    content: {
+      en: `### Writing Effective Project Instructions
+Estimated time: 10 minutes
+
+Project instructions tell Claude how to behave across all conversations in this project. Click on "Instructions" to open the instructions panel.
+
+#### Good project instructions typically include:
+- **Context about what you're working on:** "This project is for reviewing structural designs and verifying load path compliance against building codes."
+- **Process instructions:** "First identify the load-bearing elements, extract the concrete grade and rebar yield strength, then verify safety margin calculations."
+- **Tone and style preferences:** "Use formal engineering language. Avoid vague words like 'sufficiently strong'; always cite specific standard sections and report safety ratios."
+- **Specific requirements:** "Always check both ultimate limit state (ULS) and serviceability limit state (SLS) conditions."
+
+Once you've written your instructions, click "Save instructions." These will apply to every chat in this project and work alongside any user preferences and styles you've set.
+
+You can also use project instructions to automate workflows — for example, "When I upload a soil survey report, extract soil parameter tables and format them into this calculation spreadsheet template." Think of instructions as programming Claude's behavior for this project.`,
+      vi: `### 1.5.3. Viết Chỉ dẫn Project Hiệu quả
+Thời gian ước tính: 10 phút
+
+Instructions là nơi bạn cấu hình quy tắc ứng xử và lập trình tư duy cho Claude trong dự án này. Click "Instructions" để mở panel.
+
+#### Cấu trúc instruction tốt — 4 phần:
+1. **Ngữ cảnh (Context):** "Dự án này dùng để kiểm tra và thẩm định thiết kế kết cấu bê tông cốt thép cho các công trình cao tầng theo TCVN 5574:2018."
+2. **Quy trình xử lý (Workflow):** "Khi tôi tải lên bảng tọa độ hố khoan địa chất, hãy tự động trích xuất các chỉ tiêu cơ lý của các lớp đất đá và lập bảng tổng hợp theo đúng biểu mẫu thiết kế kết cấu của công ty."
+3. **Văn phong & phong cách (Style):** "Văn phong: chuẩn xác, khoa học và sử dụng đúng thuật ngữ kỹ thuật xây dựng. Tránh dùng từ mơ hồ như 'khá bền', 'tương đối cứng'. Phải dẫn chiếu đúng số hiệu điều khoản trong tiêu chuẩn."
+4. **Ràng buộc (Limits):** "Luôn kiểm tra điều kiện cường độ và độ võng. Đưa ra cảnh báo đỏ nếu hệ số an toàn tính toán nhỏ hơn 1.2."
+
+Click "Save instructions" — rules sẽ áp dụng cho mọi chat trong project.
+
+*Pro tip: Instructions chính là ngôn ngữ lập trình hành vi của AI.* Thay vì chỉ nói chung chung, hãy dùng các câu lệnh logic chặt chẽ (IF-THEN, ALWAYS, AVOID, MUST).`,late." Think of instructions as programming Claude's behavior for this project.`,
+      vi: `### 1.5.3. Viết Chỉ dẫn Project Hiệu quả
+Thời gian ước tính: 10 phút
+
+Instructions là nơi bạn "programming Claude's behavior" cho project này. Click "Instructions" để mở panel.
+
+#### Cấu trúc instruction tốt — 4 phần:
+1. **Context về project:** "Project này dùng để tạo marketing content cho B2B software startup trong ngành HR tech. Target customer: SMB (50-500 employees) HR leaders."
+2. **Process instructions (workflows):** "Khi tôi upload transcript meeting, tạo structured summary theo template: Decisions / Action Items (with owners) / Open Questions / Next Steps."
+3. **Tone & style preferences:** "Tông: professional nhưng conversational. Tránh jargon nếu không cần. Dùng câu active voice. Không 'synergy', 'leverage', 'utilize'."
+4. **Specific requirements:** "Luôn include CTA ở cuối marketing copy. Luôn ngắn hơn 200 từ cho email subject + preview."
+
+Click "Save instructions" — rules sẽ áp dụng cho mọi chat trong project.
+
+*Pro tip: Instructions là programming language của bạn.* Thay vì nghĩ instructions như "guidelines", hãy nghĩ như code logic (IF-THEN, ALWAYS, AVOID).`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 5.3</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Writing Project Instructions</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Mastering the 4-part instruction framework to program Claude's role and rules once.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">The 4-Part Instruction Framework</h3>
+  <div class="grid grid-cols-2 gap-3 text-slate-700 text-xs">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">1. Context</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Specify target audience, domain, and background goals.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">2. Workflow</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Provide clear step-by-step processes or output templates.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">3. Tone & Style</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Define vocabulary rules, preferred syntax, and vibe.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">4. Rules & Limits</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Define strict requirements (like CTA, length, or formats).</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Think Like a Programmer</h3>
+  <p class="text-slate-750 text-xs md:text-sm font-light">Do not give vague descriptions. Use strict logic to steer responses.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Vague Guideline</h4>
+      <p class="text-[11px] text-slate-605 mt-1">"Write in a nice friendly tone and keep it relatively brief."</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Logical Instruction</h4>
+      <p class="text-[11px] text-slate-605 mt-1">"Tones: conversational and poetic. Length: Under 200 words. Avoid: corporate jargon."</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 5.3</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Viết Chỉ dẫn Project</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Làm chủ bộ khung hướng dẫn 4 phần để thiết lập vai trò và nguyên tắc ứng xử cho Claude.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Cấu trúc 4 Phần của Chỉ dẫn</h3>
+  <div class="grid grid-cols-2 gap-3 text-slate-700 text-xs">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">1. Ngữ cảnh (Context)</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Chỉ rõ đối tượng hướng tới, lĩnh vực và mục tiêu chung.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">2. Quy trình (Workflow)</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Các bước xử lý tài liệu hoặc cấu trúc báo cáo cần tuân thủ.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">3. Văn phong (Style)</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Các từ ngữ ưa chuộng, từ cần tránh và cấu trúc câu.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">4. Ràng buộc (Limits)</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Số lượng từ, các phần bắt buộc phải có (như CTA).</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Tư duy lập trình Chỉ dẫn</h3>
+  <p class="text-slate-750 text-xs md:text-sm font-light">Không đưa ra các mô tả mơ hồ. Dùng tư duy logic để định hình phản hồi của AI.</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-850">❌ Mơ hồ chung chung</h4>
+      <p class="text-[11px] text-slate-605 mt-1">"Viết một cách thân thiện, ngắn gọn và dễ hiểu."</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Logic chặt chẽ</h4---
+
+#### Example projects to inspire you
+- **Structural Design Review:** Upload drawing details, soil survey parameters, wind load test data, and check compliance of building sections.
+- **BIM Coordination Hub:** Store company Revit/Dynamo guidelines, clash detection rules, and exchange models safely.
+- **Site Quality Control Hub:** Upload concrete pour logs, quality control templates, and safety manuals to automatically draft site inspection reports.
+
+#### Anti-patterns to Avoid
+- **Project "Dump Yard":** Uploading unrelated architectural concepts and structural calcs to a single project. Keep them focused.
+- **Stale Knowledge:** Forgetting to update building codes. Outdated standards lead to non-compliant structural designs.`,
+      vi: `### 1.5.4. Chia sẻ và Hợp tác trong Projects
+Thời gian ước tính: 10 phút
+
+Với gói Claude cho Doanh nghiệp (Team/Enterprise), projects trở thành không gian làm việc chung (shared workspace) mạnh mẽ cho cả đội ngũ thiết kế.
+
+#### 3 Cấp độ phân quyền (Permission levels):
+- **Quyền Xem (Can view):** Chỉ đọc, tham chiếu tri thức kết cấu/kiến trúc và chat (không thể sửa đổi hướng dẫn hay file tiêu chuẩn nạp sẵn).
+- **Quyền Sửa (Can edit):** Có toàn quyền sửa đổi instructions, cập nhật bản vẽ, tài liệu thiết kế mới và quản lý thành viên.
+- **Chủ sở hữu (Owner):** Kiểm soát toàn bộ dự án và quyết định chia sẻ công khai hay riêng tư.
+
+#### Cách chia sẻ dự án:
+1. Mở Project → Click "Share project" ở góc trên bên phải.
+2. Thêm thành viên bằng tên/email của kỹ sư, kiến trúc sư hoặc điều phối viên BIM.
+3. Hoặc share với "Everyone at [your organization]" để hiển thị trong thư mục dự án chung của công ty.
+
+---
+
+#### 3 Ví dụ thực tế về Project thiết kế xây dựng:
+1. **Thẩm tra Thiết kế Kết cấu:** Tải lên hồ sơ địa chất, dữ liệu thí nghiệm hầm gió, tiêu chuẩn TCVN. Hướng dẫn Claude kiểm tra các bước tính toán cường độ.
+2. **Hợp tác điều phối BIM:** Lưu trữ quy định mô hình hóa Revit/Dynamo, quy tắc phát hiện xung đột để xuất file báo cáo tuần tự.
+3. **Giám sát chất lượng công trường:** Tổng hợp nhật ký đổ bê tông, kết quả nén mẫu, biên bản thí nghiệm thép. Yêu cầu Claude đối chiếu cường độ thực tế với thiết kế.
+
+---
+
+#### Anti-patterns cần tránh
+- ❌ **Dự án "kho rác":** Nạp lẫn lộn bản vẽ cơ điện, bản vẽ kiến trúc và tính toán kết cấu của 3 dự án khác nhau vào cùng 1 project.
+- ❌ **Không cập nhật tiêu chuẩn:** Sử dụng tiêu chuẩn cũ (như tiêu chuẩn gió TCVN 2737:1995 thay vì 2023) dẫn đến kết quả thiết kế không hợp chuẩn.
+- ❌ **Chỉ dẫn quá mơ hồ:** Ghi chung chung "Thiết kế an toàn" thay vì chỉ định rõ "Áp dụng hệ số độ tin cậy tải trọng theo TCVN 2737:2023".`,*Stale Knowledge:** Forgetting to update files. Outdated guidelines lead to outdated answers.`,
+      vi: `### 1.5.4. Chia sẻ và Hợp tác trong Projects
+Thời gian ước tính: 10 phút
+
+Với Claude for Work plans, projects trở thành shared workspace mạnh mẽ cho cả đội ngũ.
+
+#### 3 Permission levels:
+- **Can view:** Chỉ đọc, tham chiếu tri thức và chat (không thể sửa đổi hướng dẫn hay file nạp).
+- **Can edit:** Có toàn quyền sửa đổi instructions, cập nhật file, quản lý thành viên.
+- **Owner:** Kiểm soát toàn bộ và quyết định chia sẻ công khai hay riêng tư.
+
+#### Cách share project:
+1. Mở Project → Click "Share project" ở góc trên bên phải.
+2. Thêm thành viên bằng tên/email cá nhân hoặc paste list email số lượng lớn.
+3. Hoặc share với "Everyone at [your organization]" để hiện trong tab Team chung.
+
+---
+
+#### 3 Ví dụ thực tế về Project:
+1. **Q4 Product Launch:** Nạp specs, phân tích đối thủ, outline PR. Hướng dẫn viết tông giọng chuyên nghiệp nhưng không quá salesy.
+2. **Client Account Hub:** Lưu trữ guideline của khách hàng, proposal mẫu để viết tài liệu chuẩn tone khách hàng.
+3. **Research Support:** Tổng hợp báo cáo nghiên cứu, khảo sát người dùng. Yêu cầu Claude chéo dữ liệu và trích dẫn nguồn.
+
+---
+
+#### Anti-patterns cần tránh
+- ❌ **Project "kho rác":** Nạp quá nhiều file không liên quan vào một project.
+- ❌ **Không cập nhật file:** Tài liệu cũ sẽ sinh ra câu trả lời lỗi thời.
+- ❌ **Instructions quá vague:** Ghi chung chung "Be professional" thay vì chỉ định rõ vai trò và quy tắc cụ thể.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 5.4</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Sharing & Collaboration</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Coordinating with team members using shared context and explicit permission levels.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Permission Management</h3>
+  <div class="grid grid-cols-3 gap-3 pt-2 text-slate-700 text-xs">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <span class="text-lg">👀</span>
+      <h4 class="font-bold mt-1 text-slate-800">Can View</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Read-only access. Can read files and start chats but cannot edit instructions or change files.</p>
+    </div>
+    <div class="p-3 bg-blue-50/5 border border-blue-200/20 rounded-xl">
+      <span class="text-lg">✏️</span>
+      <h4 class="font-bold mt-1 text-blue-900">Can Edit</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Full contributor rights. Modify instructions, update knowledge base files, and manage settings.</p>
+    </div>
+    <div class="p-3 bg-violet-50/5 border border-violet-200/20 rounded-xl">
+      <span class="text-lg">👑</span>
+      <h4 class="font-bold mt-1 text-violet-900">Owner</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Full control. Manage permissions, configure visibility, and delete the project if needed.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Ongoing Project Audit Checklist</h3>
+  <ul class="list-disc pl-5 text-xs md:text-sm font-light text-slate-700 space-y-1.5">
+    <li><strong>Keep files current:</strong> Replace old spreadsheets and guidelines to prevent hallucinated out-of-date answers.</li>
+    <li><strong>Keep project scope narrow:</strong> Do not build a massive single project. Create multiple mini-projects.</li>
+    <li><strong>Protect sensitive data:</strong> Check guidelines on sharing corporate data before sharing projects.</li>
+  </ul>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 5.4</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Chia sẻ & Hợp tác dự án</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Làm việc nhóm hiệu quả nhờ bộ ngữ cảnh dùng chung và phân quyền bảo mật chặt chẽ.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Hệ thống phân quyền dự án</h3>
+  <div class="grid grid-cols-3 gap-3 pt-2 text-slate-700 text-xs">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <span class="text-lg">👀</span>
+      <h4 class="font-bold mt-1 text-slate-800">Quyền Xem</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Chỉ đọc tài liệu và trò chuyện với Claude. Không thể sửa file hay instructions.</p>
+    </div>
+    <div class="p-3 bg-blue-50/5 border border-blue-200/20 rounded-xl">
+      <span class="text-lg">✏️</span>
+      <h4 class="font-bold mt-1 text-blue-900">Quyền Sửa</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Quyền cộng tác đầy đủ. Sửa instructions, cập nhật kho tài liệu và quản lý cài đặt.</p>
+    </div>
+    <div class="p-3 bg-violet-50/5 border border-violet-200/20 rounded-xl">
+      <span class="text-lg">👑</span>
+      <h4 class="font-bold mt-1 text-violet-900">Chủ sở hữu</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Toàn quyền quản trị. Thay đổi tính hiển thị công khai/nội bộ hoặc xóa dự án.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Danh sách rà soát định kỳ Project</h3>
+  <ul class="list-disc pl-5 text-xs md:text-sm font-light text-slate-700 space-y-1.5">
+    <li><strong>Cập nhật tri thức:</strong> Xóa các báo cáo và hướng dẫn cũ để tránh Claude đưa ra thông tin lỗi thời.</li>
+    <li><strong>Giữ quy mô tập trung:</strong> Không gộp mọi thứ vào một project khổng lồ. Hãy chia nhỏ dự án.</li>
+    <li><strong>Bảo mật dữ liệu:</strong> Kiểm tra các quy định chia sẻ dữ liệu nhạy cảm trước khi công khai dự án.</li>
+  </ul>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-artifacts-what-is",
+    title: {
+      en: "1.6.1. Introduction to Artifacts",
+      vi: "1.6.1. Giới thiệu về Artifacts"
+    },
+    content: {
+      en: `### Introduction to Artifacts
+Estimated time: 10 minutes
+
+#### What are Artifacts?
+Artifacts are standalone, interactive outputs that Claude creates in a dedicated window alongside your conversation. Instead of getting a long block of code or text buried in the chat, you see your content rendered and ready to use—whether that's a working website, an interactive chart, or a document you can immediately download.
+
+#### When Claude Creates Artifacts
+Claude automatically creates an artifact when content meets certain criteria:
+- It's significant and self-contained, typically over 15 lines of code or text.
+- It's something you're likely to want to edit, iterate on, or reuse.
+- It represents complex content that stands on its own without needing the surrounding conversation.
+- It's content you'll want to reference or use later.
+
+---
+
+#### 6 Common Artifact Types
+- **Documents:** Markdown files, reports, presentations, or spreadsheets. Great for export.
+- **Code snippets:** Working code in Python, JavaScript, C++, and more.
+- **HTML pages:** Complete web pages (HTML, CSS, JS) that render live. Perfect for landing pages and prototypes.
+- **SVG images:** Scalable vector graphics for logos, icons, and illustrations.
+- **Mermaid diagrams:** Flowcharts, Gantt charts, org charts, or mindmaps.
+- **React components:** Interactive UI elements with real logic (calculators, dashboards, games).`,
+      vi: `### 1.6.1. Giới thiệu về Artifacts
+Thời gian ước tính: 10 phút
+
+#### Mở đầu: Output không chỉ là text
+Hình dung bạn nói với đồng nghiệp: "Làm cho tôi một công cụ tính toán diện tích cốt thép dầm bê tông cốt thép, có biểu đồ tương tác hiển thị mặt cắt dầm và tự động cảnh báo đỏ nếu hàm lượng cốt thép vượt quá giới hạn tối đa theo TCVN 5574:2018."
+Nếu đồng nghiệp là designer → họ vẽ hình mockup tĩnh. Nếu là developer → họ gửi 300 dòng code React bạn không chạy thử được. Nếu là kỹ sư khác → họ gửi một bảng Excel cồng kềnh đầy lỗi macro.
+Sau đó bạn phải chỉnh sửa và phản hồi lặp lại nhiều lần, mất cả buổi chiều.
+
+Giờ thử với Claude + Artifacts: Bạn mô tả công cụ mong muốn. Ngay lập tức, Claude mở một cửa sổ riêng, tạo ra một ứng dụng tính toán cốt thép dầm tương tác đang chạy thật. Bạn nhập kích thước dầm và mô-men uốn → diện tích thép tính toán và hình vẽ mặt cắt cập nhật lập tức → thấy cảnh báo trực quan. Bạn có thể yêu cầu đổi vị trí cốt thép hoặc thêm các điều kiện kiểm tra độ võng và tải về file HTML chạy độc lập chỉ trong vài phút.
+
+---
+
+#### Artifacts là gì?
+Artifact = output standalone, interactive, Claude tạo trong một cửa sổ riêng cạnh cuộc trò chuyện.
+Thay vì phản hồi là đống code block dài 300 dòng chìm ngập trong chat, bạn thấy nội dung đã được kết xuất sẵn sàng sử dụng.
+
+Claude tự động tạo Artifact khi nội dung đạt các tiêu chí:
+- Có tính chất độc lập và đáng kể (thường trên 15 dòng)
+- Nội dung bạn có khả năng muốn chỉnh sửa, cải tiến hoặc dùng lại
+- Cấu trúc phức tạp đứng riêng được mà không cần đoạn hội thoại đi kèm
+- Nội dung bạn sẽ muốn tham chiếu hoặc dùng sau này
+
+---
+
+#### 6 Loại Artifacts Phổ Biến
+1. **Documents:** Tài liệu văn bản (.md, .txt, .docx, .pdf, .pptx, .xlsx) để chỉnh sửa và xuất bản.
+2. **Code snippets:** Đoạn mã nguồn có thể sao chép, tải về (Python, JS, Go...).
+3. **HTML pages:** Trang web hoàn chỉnh (HTML/CSS/JS trong 1 file) chạy trực tiếp trên trình duyệt.
+4. **SVG images:** Ảnh vector có thể co giãn (logo, icon, minh họa) hiển thị trực tiếp.
+5. **Mermaid diagrams:** Sơ đồ quy trình, Gantt chart, sơ đồ tổ chức tạo bằng văn bản.
+6. **React components:** Ứng dụng mini có đầy đủ logic hoạt động (máy tính, bảng dữ liệu, biểu đồ tương tác).`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 6.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Introduction to Artifacts</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Experience interactive outputs that display alongside your chat, from visual diagrams to functional web apps.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">When Claude Uses Artifacts</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Claude auto-detects when information is better managed in its own sandbox environment.</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-850">📏 Length</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Typically over 15 lines of code, markup, or text.</p>
+    </div>
+    <div class="p-3 bg-amber-500/5 border border-amber-550/10 rounded-xl">
+      <h4 class="font-bold text-amber-900">✏️ Reuse</h4>
+      <p class="text-[10px] text-slate-655 mt-1">Content that you are likely to edit, iterate on, or export.</p>
+    </div>
+    <div class="p-3 bg-indigo-50/5 border border-indigo-200/20 rounded-xl">
+      <h4 class="font-bold text-indigo-900">📦 Self-Contained</h4>
+      <p class="text-[10px] text-slate-655 mt-1">Stands on its own without needing the surrounding chat logs.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">6 Core Formats</h3>
+  <div class="grid grid-cols-3 gap-2 text-slate-700 text-[11px] font-light">
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>📄 Docs:</strong> Markdown documents, text files, Excel.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>💻 Code:</strong> Raw Python, JS, C++ snippets.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>🌐 HTML:</strong> Complete single-file web pages.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>🎨 SVG:</strong> Vector illustrations and icons.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>📊 Diagrams:</strong> Mermaid flowcharts and organograms.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>⚛️ React:</strong> Fully dynamic functional dashboards.</div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 6.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Giới thiệu về Artifacts</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Trải nghiệm các kết quả tương tác trực quan hiển thị ngay bên cạnh cuộc trò chuyện của bạn.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Khi nào Claude dùng Artifacts?</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Claude tự phát hiện thông tin nào nên được đưa vào không gian hiển thị độc lập.</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-850">📏 Độ dài</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Thông thường có độ dài trên 15 dòng code hoặc văn bản.</p>
+    </div>
+    <div class="p-3 bg-amber-500/5 border border-amber-550/10 rounded-xl">
+      <h4 class="font-bold text-amber-900">✏️ Tái sử dụng</h4>
+      <p class="text-[10px] text-slate-655 mt-1">Nội dung bạn có thể muốn chỉnh sửa, tinh chỉnh hoặc tải về.</p>
+    </div>
+    <div class="p-3 bg-indigo-50/5 border border-indigo-200/20 rounded-xl">
+      <h4 class="font-bold text-indigo-900">📦 Độc lập</h4>
+      <p class="text-[10px] text-slate-655 mt-1">Tài liệu đứng độc lập được mà không cần đoạn hội thoại đi kèm.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">6 Định dạng cốt lõi</h3>
+  <div class="grid grid-cols-3 gap-2 text-slate-700 text-[11px] font-light">
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>📄 Docs:</strong> Văn bản Markdown, file Excel, báo cáo.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>💻 Code:</strong> Các đoạn mã Python, JS, C++...</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>🌐 HTML:</strong> Trang Web chạy độc lập (single-file).</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>🎨 SVG:</strong> Bản vẽ vector, icons, hình minh họa.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>📊 Diagrams:</strong> Sơ đồ Mermaid, lưu đồ quy trình.</div>
+    <div class="p-2 rounded-lg bg-slate-50 border border-slate-200"><strong>⚛️ React:</strong> Ứng dụng mini có đầy đủ logic thực thi.</div>
+  </div>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-artifacts-ui-actions",
+    title: {
+      en: "1.6.2. Using and Interacting with Artifacts",
+      vi: "1.6.2. Sử dụng và Tương tác với Artifacts"
+    },
+    content: {
+      en: `### Using and Interacting with Artifacts
+Estimated time: 10 minutes
+
+#### Creating your first artifact
+Just describe what you want, and Claude will determine whether to present it as an artifact.
+- *Process Flowchart:* "Create a flowchart showing the architectural schematic design and permit review process."
+- *Interactive Calculator:* "Build an interactive HTML utility letting me input beam dimensions, concrete grade, and bending moment, to calculate the required reinforcement area."
+- *Material Spec Sheet:* "Create a clean, interactive material specification dashboard for UHPC concrete."
+- *Reusable Template:* "Write a structural calculation report template according to TCVN 5574:2018."
+
+*Tip:* If Claude doesn't automatically create an artifact when you expect one, you can explicitly ask: "Create this as an artifact" or "Show me this in an artifact."
+
+---
+
+#### UI Controls within the Artifact window
+When Claude generates an artifact, you have several controls:
+- **Preview / Code Toggle:** Switch between viewing the rendered output (e.g. the running webpage or diagram) and the raw source code.
+- **Copy:** Click the copy icon in the lower right to grab the content.
+- **Download:** Download the artifact as a local file (e.g. \`index.html\`, \`diagram.svg\`, \`script.js\`) to use directly.
+
+---
+
+#### Sharing and Publishing
+- **Share within organization (Claude for Work):** Team and Enterprise users can share artifacts internally with colleagues. The shared artifact stays within your organization and requires team authentication to access.
+- **Publish publicly:** Free, Pro, and Max users can publish artifacts to make them accessible via a link. Anyone can view and interact with the artifact, and "remix" it inside their own Claude conversations. Link sharing is private and not indexed by search engines.`,
+      vi: `### 1.6.2. Sử dụng và Tương tác với Artifacts
+Thời gian ước tính: 10 phút
+
+#### Tạo Artifact đầu tiên
+Hãy mô tả chi tiết thứ bạn cần trong cửa sổ chat:
+- *Lưu đồ quy trình:* "Vẽ sơ đồ quy trình duyệt thiết kế phương án kiến trúc và xin cấp phép xây dựng."
+- *Dashboard tương tác:* "Xây dựng ứng dụng tính toán diện tích cốt thép dầm, cho phép nhập kích thước dầm, mác bê tông, và mô-men uốn."
+- *Landing page:* "Thiết kế bảng tra cứu tương tác đặc tính vật liệu bê tông siêu cao năng (UHPC)."
+- *Mẫu tái sử dụng:* "Viết mẫu thuyết minh tính toán kết cấu bê tông cốt thép có thể dùng lại cho nhiều công trình."
+
+*Mẹo:* Nếu muốn bắt buộc Claude tạo, hãy thêm yêu cầu trong prompt: "Create this as an artifact" hoặc "Show me this in an artifact."
+
+---
+
+#### Thao tác trên giao diện Artifacts
+Khi Claude tạo ra một Artifact, bạn có thể tương tác qua các công cụ:
+- **Nút Preview / Code:** Chuyển đổi giữa chế độ xem trực quan ứng dụng đang chạy và xem mã nguồn chi tiết.
+- **Sao chép (Copy):** Copy nhanh toàn bộ code/văn bản để dán sang công cụ khác.
+- **Tải về (Download):** Tải file trực tiếp về máy (.html, .svg, .py...) để mở độc lập trên máy của bạn.
+
+---
+
+#### Chia sẻ & Phát hành
+- **Share in Organization (Team/Enterprise):** Chia sẻ nội bộ an toàn, chỉ đồng nghiệp đã đăng nhập công ty mới xem được.
+- **Publish publicly:** Chia sẻ công khai qua liên kết. Người nhận không cần tài khoản Claude vẫn có thể xem và tương tác, hoặc chọn "remix" (sao chép về cuộc trò chuyện cá nhân của họ để phát triển tiếp). Các link public không bị Google index để đảm bảo tính riêng tư.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 6.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Interacting & Exporting</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Toggle code views, download assets locally, and share public links for instant collaboration.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">The Preview & Code Workspaces</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">🖥️ Preview Tab</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Interacts with live code. Click buttons, slide charts, and view SVG graphics in real-time.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">⚙️ Code Tab</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Inspects HTML, CSS, JavaScript, or Markdown code. Easily copy to local editors.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Sharing & Remixing</h3>
+  <div class="grid grid-cols-2 gap-3 text-slate-750 text-xs font-light">
+    <div class="p-3 rounded-xl bg-blue-50/10 border border-blue-200/20">
+      <h4 class="font-bold text-blue-900">Work Share (Team)</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Internal secure sharing. Restricts access to team domain members only.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-violet-50/10 border border-violet-200/20">
+      <h4 class="font-bold text-violet-900">Public Publish</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Creates a public link. Enables readers to "remix" the code in their own chats.</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 6.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Tương tác & Xuất bản</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Chuyển đổi mã nguồn, tải tài nguyên về máy và chia sẻ liên kết tức thì cho đồng nghiệp.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Không gian Preview & Code</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">🖥️ Tab Preview (Xem trước)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Tương tác trực tiếp ứng dụng đang chạy. Click nút, kéo biểu đồ và xem đồ họa SVG.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">⚙️ Tab Code (Mã nguồn)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Kiểm tra code HTML, CSS, JS hoặc Markdown. Dễ dàng sao chép sang IDE cá nhân.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Chia sẻ & Remix</h3>
+  <div class="grid grid-cols-2 gap-3 text-slate-750 text-xs font-light">
+    <div class="p-3 rounded-xl bg-blue-50/10 border border-blue-200/20">
+      <h4 class="font-bold text-blue-900">Chia sẻ Nội bộ (Team)</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Bảo mật cao. Chỉ các thành viên cùng domain công ty mới được truy cập.</p>
+    </div>
+    <div class="p-3 rounded-xl bg-violet-50/10 border border-violet-200/20">
+      <h4 class="font-bold text-violet-900">Phát hành Công khai</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Tạo link chia sẻ. Cho phép người nhận "remix" (sao chép code) về chat riêng.</p>
+    </div>
+  </div>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-artifacts-versions",
+    title: {
+      en: "1.6.3. Iterating and Managing Artifact Versions",
+      vi: "1.6.3. Tinh chỉnh và Quản lý phiên bản Artifacts"
+    },
+    content: {
+      en: `### Iterating and Managing Artifact Versions
+Estimated time: 10 minutes
+
+#### Iterating on Artifacts
+One of the most powerful features of Artifacts is the ability to iterate on them. If the first output isn't perfect, you don't need to start over. Just tell Claude what changes to make, and it will update the artifact.
+
+Each modification creates a **new version** of the artifact. You can see the version history controls in the bottom bar of the artifact window.
+
+#### Rules for effective iteration:
+1. **One change at a time:** Focus on adding one feature or making one style adjustment in each prompt. This makes debugging much easier.
+2. **Be specific:** Instead of saying "make it prettier," say "increase the card padding, use a dark-blue header, and add subtle drop shadows."
+3. **Build incrementally:** Start with the basic structure first, then implement interactive logic, and finally refine the visual styles.
+4. **Use version control history:** You can click the left/right arrows next to the version indicator to view previous versions and switch back if a change breaks the behavior.`,
+      vi: `### 1.6.3. Tinh chỉnh và Quản lý phiên bản Artifacts
+Thời gian ước tính: 10 phút
+
+#### Tinh chỉnh (Iterate) trên Artifacts
+Một trong những tính năng mạnh nhất của Artifacts là khả năng nâng cấp chúng trực tiếp. Nếu sản phẩm đầu tiên chưa hoàn hảo, bạn không cần làm lại từ đầu. Chỉ cần nói với Claude cần sửa đổi gì, và nó sẽ cập nhật Artifact.
+
+Mỗi lượt thay đổi sẽ tạo ra một **phiên bản mới (new version)**. Bạn có thể xem lịch sử phiên bản ở thanh điều khiển phía dưới cửa sổ Artifact.
+
+#### Quy tắc tinh chỉnh hiệu quả:
+1. **Thay đổi từng chi tiết một (One change at a time):** Chỉ yêu cầu thêm một tính năng hoặc chỉnh một điểm thiết kế trong mỗi prompt. Điều này giúp dễ tìm lỗi nếu có vấn đề phát sinh.
+2. **Phản hồi cụ thể:** Thay vì nói "Làm đẹp hơn", hãy nói "Tăng khoảng cách giữa các thẻ (padding), dùng header màu xanh thẫm, thêm bóng đổ mờ".
+3. **Xây dựng tăng dần (Build incrementally):** Thiết kế bố cục khung trước → Lập trình tính năng tương tác → Chỉnh văn phong phong cách → Xử lý lỗi biên.
+4. **Lịch sử phiên bản:** Bạn có thể bấm các nút mũi tên cạnh số phiên bản để xem lại code và giao diện của các phiên bản cũ, giúp dễ dàng đối chiếu.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 6.3</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Iterating & Version Control</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Learn to modify, undo, and upgrade artifacts dynamically through simple chat feedback loops.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">The Incremental Loop</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Don't try to get a perfect dashboard in one prompt. Build in layers for complex applications.</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-850">1. Structure First</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Get the columns, tables, and raw items set up.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-850">2. Add Logic</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Inject dynamic math calculations and warnings.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-850">3. Style Polish</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Refine colors, hover styles, and font sizes.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Version Management Controls</h3>
+  <ul class="list-disc pl-5 text-xs md:text-sm font-light text-slate-700 space-y-1.5">
+    <li><strong>Version Toggle:</strong> Use bottom-bar arrows to jump back and forth to previous builds.</li>
+    <li><strong>Zero Code Loss:</strong> Reverting does not lose your changes. You can copy historical scripts an#### Exercises
+1. **Design Process Challenge (5 mins):** Ask Claude to generate a flowchart for the design change order approval pipeline between the site engineer, BIM coordinator, and lead structural engineer using Mermaid.
+2. **Rebar Calculator Prototype (10 mins):** Ask Claude: "Create an interactive React component that allows me to input concrete compressive strength (B25, B30, etc.), steel grade (CB300-V, CB400-V), beam height/width, and calculates the minimum and maximum rebar area limits." Iterate on the design and styling.`,
+      vi: `### 1.6.4. Thực hành và Nguyên tắc tối ưu Artifacts
+Thời gian ước tính: 10 phút
+
+#### 5 Tips để tăng ROI Artifacts
+1. **Mô tả cực kỳ cụ thể mục tiêu ban đầu:** Cung cấp rõ ràng công thức, dữ liệu mẫu và quy chuẩn.
+2. **Định rõ đối tượng sử dụng cuối cùng:** Thiết kế sẽ thay đổi nếu người dùng là khách hàng hay nhân viên kỹ thuật.
+3. **Chỉnh sửa từng bước nhỏ:** Tránh đưa ra quá nhiều yêu cầu phức tạp trong một lượt chat.
+4. **Yêu cầu tạo dạng Artifact rõ ràng khi cần:** Chủ động gõ thêm "in an artifact" để ép Claude tạo bảng hiển thị riêng.
+5. **Đóng gói các biểu mẫu dùng nhiều lần:** Đóng gói các tài liệu bản vẽ mẫu, bảng tính mẫu thành các reusable templates để dùng lâu dài.
+
+---
+
+#### Anti-patterns cần tránh
+- ❌ **Nhồi nhét quá nhiều tính năng:** Cố nén toàn bộ mô hình tính toán kết cấu một tòa nhà vào một trang web HTML duy nhất. Hãy chia nhỏ.
+- ❌ **Phát hành dữ liệu nhạy cảm:** Bấm publish public các Artifacts chứa thông tin bản vẽ hoặc API keys bảo mật của dự án.
+- ❌ **Cố định (hardcode) các thông số:** Không tạo các ô nhập kích thước hình học hoặc cường độ vật liệu mà ghi thẳng số chết vào code.
+
+---
+
+#### Bài tập thực hành
+- **Bài tập 1 (5 phút):** Yêu cầu Claude tạo sơ đồ (flowchart) quy trình phê duyệt yêu cầu thay đổi thiết kế (Design Change Order) giữa kỹ sư công trường, điều phối viên BIM và kỹ sư kết cấu chính bằng Mermaid.
+- **Bài tập 2 (10 phút):** Chat lệnh: "Build an interactive React dashboard letting me input concrete grade (B30), rebar grade (CB400-V), beam dimensions, and calculate required rebar area, showing warnings if reinforcement ratio violates TCVN standards." Thực hành chỉnh sửa màu sắc và lưu lại công cụ tương tác.`      <p class="text-[10px] text-slate-600 mt-1">Tinh chỉnh màu sắc, hiệu ứng hover và cỡ chữ.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Điều khiển Lịch sử Phiên bản</h3>
+  <ul class="list-disc pl-5 text-xs md:text-sm font-light text-slate-700 space-y-1.5">
+    <li><strong>Nút điều hướng:</strong> Sử dụng các mũi tên ở thanh dưới để xem lại các bản build cũ.</li>
+    <li><strong>Không mất code:</strong> Hoàn tác không làm mất các chỉnh sửa của bạn. Có thể copy lại code cũ bất kỳ lúc nào.</li>
+    <li><strong>So sánh trực quan:</strong> Kiểm tra xem sự thay đổi giữa phiên bản 1 và phiên bản 3.</li>
+  </ul>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-artifacts-exercises",
+    title: {
+      en: "1.6.4. Artifact Best Practices and Exercises",
+      vi: "1.6.4. Thực hành và Nguyên tắc tối ưu Artifacts"
+    },
+    content: {
+      en: `### Artifact Best Practices and Exercises
+Estimated time: 10 minutes
+
+#### Tips for getting the most from artifacts
+- **Be specific about what you want:** Describe categories, formulas, and exact logic.
+- **Describe the end user:** Design choices change based on target audience.
+- **Iterate incrementally:** Ask Claude to add one feature or make one style change at a time.
+- **Request artifacts when needed:** Ask explicitly if Claude outputs code in the chat block.
+
+---
+
+#### Anti-patterns with Artifacts
+- **Over-stuffing:** Packing too many large features into a single file. Break them down if the app grows too complex.
+- **Leaking Secrets:** Publishing public artifacts that contain sensitive corporate data or hardcoded API keys.
+- **Static Templates:** Hardcoding values instead of creating custom input fields for users to customize.
+
+---
+
+#### Exercises
+1. **Flowchart Challenge (5 mins):** Ask Claude to generate a flowchart for your company's expense approval process using Mermaid or HTML.
+2. **Dashboard Prototype (10 mins):** Ask Claude: "Create an interactive React component that allows me to log client hours, calculate billing totals by hourly rate, and export the summary." Iterate on the styles until you are proud of the design.`,
+      vi: `### 1.6.4. Thực hành và Nguyên tắc tối ưu Artifacts
+Thời gian ước tính: 10 phút
+
+#### 5 Tips để tăng ROI Artifacts
+1. **Mô tả cực kỳ cụ thể mục tiêu ban đầu:** Cung cấp rõ ràng công thức, dữ liệu mẫu và quy chuẩn.
+2. **Định rõ đối tượng sử dụng cuối cùng:** Thiết kế sẽ thay đổi nếu người dùng là khách hàng hay nhân viên kỹ thuật.
+3. **Chỉnh sửa từng bước nhỏ:** Tránh đưa ra quá nhiều yêu cầu phức tạp trong một lượt chat.
+4. **Yêu cầu tạo dạng Artifact rõ ràng khi cần:** Chủ động gõ thêm "in an artifact" để ép Claude tạo bảng hiển thị riêng.
+5. **Đóng gói các biểu mẫu dùng nhiều lần:** Đóng gói các tài liệu, form đăng ký, hóa đơn thành các reusable templates để dùng lâu dài.
+
+---
+
+#### Anti-patterns cần tránh
+- ❌ **Nhồi nhét quá nhiều tính năng:** Cố nén toàn bộ hệ thống quản trị ERP vào một trang web HTML duy nhất. Hãy chia nhỏ.
+- ❌ **Phát hành dữ liệu nhạy cảm:** Bấm publish public các Artifacts chứa thông tin nội bộ của công ty hoặc API keys bảo mật.
+- ❌ **Cố định (hardcode) các thông số:** Không tạo các ô nhập dữ liệu tùy biến mà ghi thẳng số chết vào code.
+
+---
+
+#### Bài tập thực hành
+- **Bài tập 1 (5 phút):** Yêu cầu Claude tạo một sơ đồ (flowchart) quy trình duyệt chi tiêu bằng Mermaid hoặc HTML.
+- **Bài tập 2 (10 phút):** Chat lệnh: "Build an interactive React dashboard letting me input monthly expenses, show a pie chart breakdown, warn when I'm over budget." Thực hành đổi màu sắc hoặc thêm nút xuất file.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 6.4</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Best Practices & Practice</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Master common pitfalls and complete live exercises to unlock the maximum utility of Artifacts.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Anti-patterns to Avoid</h3>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">📦 Giant Monoliths</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light font-sans">Avoid bundling too many features into one file. Split complex UI into separate modules.</p>
+    </div>
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">🔑 Leaking Keys</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light font-sans">Never write sensitive database connections or API tokens inside published code.</p>
+    </div>
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">📌 Static Code</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light font-sans">Do not hardcode variables. Build input fields so other users can test data dynamically.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Hands-on Exercises</h3>
+  <p class="text-slate-750 text-xs md:text-sm font-light">Complete these exercises inside your workspace:</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">Task 1: The Mermaid Flow</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Prompt Claude to diagram your company's expense approval pipeline. Iterate to fix layout.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">Task 2: Billing App</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Build an app to log client hours and export invoices. Customize the color scheme.</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 6.4</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Thực hành & Tối ưu hóa</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Tránh các lỗi lập trình phổ biến và thực hiện các thử thách thực hành để tối đa hóa hiệu suất.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Anti-patterns cần tránh</h3>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs">
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">📦 Khối đơn bản</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Không nhồi nhét quá nhiều tính năng. Hãy chia nhỏ ứng dụng phức tạp.</p>
+    </div>
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">🔑 Lộ mã bí mật</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Tuyệt đối không lưu trữ API keys hoặc mật khẩu nội bộ trong code phát hành.</p>
+    </div>
+    <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl">
+      <h4 class="font-bold text-red-950">📌 Dữ liệu tĩnh</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Hạn chế ghi cứng các thông số. Hãy thiết kế ô nhập dữ liệu tùy biến.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Thử thách thực hành</h3>
+  <p class="text-slate-750 text-xs md:text-sm font-light">Thực hành trực tiếp trong phiên chat của bạn:</p>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">Bài 1: Vẽ sơ đồ Mermaid</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Yêu cầu vẽ lưu đồ duyệt chi phí doanh nghiệp. Tinh chỉnh lại bố cục hợp lý.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">Bài 2: App tính hóa đơn</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Tạo app ghi nhận giờ làm của client và xuất hóa đơn. Tinh chỉnh màu sắc theo ý muốn.</p>
+    </div>
+  </div>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-skills-intro",
+    title: {
+      en: "1.7.1. Introduction to Skills",
+      vi: "1.7.1. Giới thiệu về Skills"
+    },
+    content: {
+      en: `### Introduction to Skills
+Estimated time: 10 minutes
+
+#### What are Skills?
+A Skill is a folder of instructions, scripts, and resources that Claude dynamically loads to improve performance on a specialized task.
+Think of Skills as expertise packages — they teach Claude how to complete specific tasks in a repeatable, standardized way.
+
+---
+
+#### How Skills Work — Progressive Disclosure
+This is the magic of Skills: they load progressively as needed, not all-at-once.
+1. **STARTUP:** The name and description of each installed skill is loaded into the system prompt. Cost: ~30-50 tokens/skill. Claude "knows" the skill exists.
+2. **USER PROMPT:** When a user prompt matches the description of a skill, Claude dynamically loads the full \`SKILL.md\` file into the active context.
+3. **NESTED LOADING:** If the skill references other files (\`references/\`, \`assets/\`, \`scripts/\`), they are progressively loaded and run when needed.
+
+This allows you to install dozens of skills without bloating your context window. Claude will only "wake up" the matching skill when the task fits.
+
+---
+
+#### Two Types of Skills
+1. **Anthropic Skills (Built-in):** Skills created and maintained by Anthropic. Available to all paid users. Claude invokes them automatically when relevant:
+   - **Excel (xlsx):** Create spreadsheets with formulas, models, and analysis.
+   - **PowerPoint (pptx):** Create presentation decks.
+   - **Word (docx):** Create reports and documents with formatting.
+   - **PDF (pdf):** Generate PDF reports.
+2. **Custom Skills:** Skills created by you or your organization for specialized workflows and domain-specific tasks. E.g., \`brand-voice-review\`, \`quarterly-variance-analysis\`, \`compliance-checklist\`.
+
+---
+
+#### Enabling Skills
+Skills are in Feature Preview for Pro, Max, Team, and Enterprise users.
+1. Go to **Settings** → **Capabilities**.
+2. Toggle on **Code execution and file creation**.
+3. Scroll down to the **Skills** section and toggle individual skills on/off.`,
+      vi: `### 1.7.1. Giới thiệu về Skills
+Thời gian ước tính: 10 phút
+
+#### Mở đầu: Từ "biết" đến "làm đúng mỗi lần"
+Bạn đã làm quarterly variance analysis ở công ty được 3 năm. Quy trình:
+1. Pull số P&L từ ERP
+2. So với budget sheet
+3. Flag variance > 15% của revenue, > 10% của expenses
+4. Categorize nguyên nhân (volume / price / mix / timing)
+5. Viết summary memo cho CFO theo template specific
+
+Mỗi quý lặp lại. Bạn có SOP 15 trang và nhớ rất rõ. Nhưng một đồng nghiệp mới vào sẽ phải mất tới 3 quý để có thể làm ra được một bản ghi chú giống bạn. Họ liên tục hỏi: "định dạng này đúng chưa?", "độ lệch 8% có cần flag không?".
+Bạn dùng thử Claude. Quý 1 chạy tốt. Quý 2 Claude quên định dạng cũ. Quý 3 bạn lại phải tải lại 15 trang SOP lên.
+
+Có kiến thức là một chuyện, nhưng luôn thực thi chuẩn xác theo quy trình là chuyện hoàn toàn khác.
+Đây là lúc Skills phát huy tác dụng. Kỹ năng đóng gói toàn bộ các bước, biểu mẫu, tài liệu hướng dẫn và quy tắc văn phong thành một khối độc lập để Claude tự kích hoạt mỗi khi gặp tác vụ tương đồng.
+
+---
+
+#### Skills là gì?
+Skill = folder của instructions, scripts, và resources mà Claude dynamically load để cải thiện hiệu suất trên các tác vụ chuyên biệt.
+Hãy nghĩ về Skills giống như các gói chuyên môn nghiệp vụ được lưu trữ sẵn để hướng dẫn Claude làm việc nhất quán.
+
+##### Cách Skills hoạt động — progressive disclosure
+Đây là điểm đặc sắc của Skills: tải thông tin lũy tiến theo nhu cầu, tránh quá tải dữ liệu:
+1. **STARTUP (Khởi động):** Tên + mô tả ngắn của từng Skill được nạp vào system prompt (chỉ tốn khoảng 30-50 tokens/skill). Claude nhận biết sự tồn tại của skill.
+2. **USER PROMPT (Người dùng yêu cầu):** Khi yêu cầu của bạn khớp với mô tả của một kỹ năng, Claude tự động nạp toàn bộ file \`SKILL.md\` vào ngữ cảnh chat.
+3. **NESTED LOADING (Nạp phân tầng):** Nếu kỹ năng cần liên kết các file bổ trợ khác (\`references/\`, \`assets/\`...), Claude sẽ tự động đọc và chạy chúng khi cần.
+
+Nhờ đó, bạn có thể cài 50 kỹ năng cùng lúc mà không làm phình dung lượng chat. Claude chỉ thức tỉnh kỹ năng phù hợp nhất.
+
+---
+
+#### 2 Loại Skills
+1. **Anthropic Skills (Tích hợp sẵn):** Do Anthropic xây dựng và quản lý, có sẵn cho mọi tài khoản trả phí. Claude tự kích hoạt khi phát hiện yêu cầu tạo file:
+   - **Excel (xlsx):** Thiết lập bảng tính Excel có sẵn công thức tính và biểu đồ.
+   - **PowerPoint (pptx):** Tạo slide thuyết trình hoàn chỉnh.
+   - **Word (docx):** Thiết lập báo cáo văn bản có định dạng chuyên nghiệp.
+   - **PDF (pdf):** Xuất bản báo cáo định dạng PDF.
+2. **Custom Skills (Kỹ năng tùy chỉnh):** Do bạn hoặc tổ chức của bạn xây dựng để phục vụ các quy trình riêng biệt.
+
+---
+
+#### Kích hoạt Skills (Enable Skills)
+Skills hiện đang ở chế độ Feature Preview cho Pro, Max, Team và Enterprise.
+1. Vào **Settings** → **Capabilities**.
+2. Bật tính năng **Code execution and file creation**.
+3. Cuộn xuống phần **Skills** và bật/tắt các kỹ năng tương ứng.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 7.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Introduction to Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Packaging workflows, resource assets, and runtime logic into modular expertise packets.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Progressive Disclosure</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">How Claude loads massive skills directories incrementally without overloading your context window.</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">1. Startup</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Loads name + description into system prompt (~30 tokens).</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">2. Match</h4>
+      <p class="text-[10px] text-slate-600 mt-1">If the user prompt matches, the main <code>SKILL.md</code> gets loaded.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">3. Run</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Claude executes scripts and opens files in the sandbox dynamically.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Standard Built-in Abilities</h3>
+  <div class="grid grid-cols-4 gap-2 pt-1 text-slate-750 text-xs">
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📊</span>
+      <h4 class="font-bold text-blue-900 mt-1">Excel</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Models & Formulas</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📝</span>
+      <h4 class="font-bold text-blue-900 mt-1">Word</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Formatted Docs</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📺</span>
+      <h4 class="font-bold text-blue-900 mt-1">PowerPoint</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Presentations</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📕</span>
+      <h4 class="font-bold text-blue-900 mt-1">PDF</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Static Reports</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 7.1</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Giới thiệu về Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Đóng gói quy trình xử lý, tài liệu bổ trợ và logic thực thi thành các khối kỹ năng mô-đun hóa.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Cơ chế Tải Lũy tiến</h3>
+  <p class="text-slate-700 text-xs md:text-sm font-light leading-relaxed">Cách Claude nạp các thư mục kỹ năng dung lượng lớn mà không làm tràn bộ nhớ ngữ cảnh của bạn.</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">1. Khởi động</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Nạp tên + mô tả ngắn vào system prompt để Claude biết sự tồn tại (~30 tokens).</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">2. So khớp</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Khi yêu cầu khớp mô tả, file cấu trúc <code>SKILL.md</code> chính sẽ được nạp.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">3. Thực thi</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Claude chạy các script hoặc mở tài liệu bổ trợ trong sandbox khi cần.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Kỹ năng Tích hợp Sẵn có</h3>
+  <div class="grid grid-cols-4 gap-2 pt-1 text-slate-750 text-xs">
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📊</span>
+      <h4 class="font-bold text-blue-900 mt-1">Excel</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Bảng tính & Hàm</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📝</span>
+      <h4 class="font-bold text-blue-900 mt-1">Word</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Tài liệu văn bản</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📺</span>
+      <h4 class="font-bold text-blue-900 mt-1">PPT</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Slide thuyết trình</p>
+    </div>
+    <div class="p-2.5 bg-blue-50/10 border border-blue-200/20 rounded-xl text-center">
+      <span class="text-lg">📕</span>
+      <h4 class="font-bold text-blue-900 mt-1">PDF</h4>
+      <p class="text-[9px] text-slate-600 font-light mt-0.5">Báo cáo tĩnh</p>
+    </div>
+  </div>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-skills-packaging",
+    title: {
+      en: "1.7.2. Packaging Workflows with Custom Skills",
+      vi: "1.7.2. Đóng gói quy trình với Custom Skills"
+    },
+    content: {
+      en: `### Packaging Workflows with Custom Skills
+Estimated time: 10 minutes
+
+The real power of Skills comes from creating your own. The easiest way is to create them through a conversation with Claude. Claude handles the technical structure.
+
+#### The 4-Step Process:
+1. **Start a new chat and declare your intent:** E.g., "I want to create a skill for calculating wind loads according to TCVN 2737:2023."
+2. **Answer Claude's questions:** Claude will interview you about building parameters (height, location, terrain category, aerodynamic coefficients, etc.).
+3. **Upload reference materials:** Upload the wind load code, building geometry templates, or past calculation reports you are proud of.
+4. **Save the skill:** Claude will generate a file containing the properly structured skill. Save it and it is ready.
+
+You can view your skills in the **Customize** tab in the left sidebar.
+
+---
+
+#### Custom Skill File Structure
+When generated, a Skill is packaged in a structured directory:
+\`\`\`text
+calculate-wind-loads/
+├── SKILL.md                           (instructions + entry point description)
+├── references/
+│   ├── tcvn-2737-2023-wind.md         (wind zone pressure definitions)
+│   └── terrain-roughness.md           (terrain coefficients k(z) rules)
+├── assets/
+│   ├── calculation-report-template.docx
+│   └── wind-load-calculator.xlsx
+└── scripts/
+    └── calculate_wind_pressure.py     (aerodynamic and height calculations script)
+\`\`\`
+
+---
+
+#### Case Study: Custom Skill "calculate-wind-loads"
+**Setup Conversation:**
+- *User:* "I want to create a skill for calculating wind loads according to TCVN 2737:2023."
+- *Claude:* "Great. Let me understand your workflow. Some questions: [building height, geographic location, terrain category (A, B, or C), aerodynamic coefficient Ce, etc.]"
+- *User (answers):* "Building height 45m. Location: Hanoi (Zone II-B, Wo = 0.95 kPa). Terrain category B. Aerodynamic coefficient Ce = +0.8 (windward) and -0.5 (leeward)."
+
+Next time, the user uploads building geometry data and types: "Calculate wind load for Landmark Tower." Claude matches the skill, loads the TCVN 2737:2023 references, executes the Python script to compute height-varying wind pressure, and generates a formatted calculation sheet.`,
+      vi: `### 1.7.2. Đóng gói quy trình với Custom Skills
+Thời gian ước tính: 10 phút
+
+Sức mạnh thực tế của Skills nằm ở việc bạn tự thiết lập kỹ năng tùy chỉnh để tự động hóa công việc chuyên môn xây dựng của mình.
+
+#### Quy trình 4 bước tạo Kỹ năng:
+1. **Khai báo mục tiêu trong chat mới:** "Tôi muốn tạo một kỹ năng giúp tính toán tải trọng gió cho công trình cao tầng theo TCVN 2737:2023."
+2. **Trả lời phỏng vấn của Claude:** Claude sẽ hỏi bạn về các thông số hình học công trình (chiều cao, mặt bằng), địa điểm xây dựng (để xác định phân vùng áp lực gió), dạng địa hình (A, B, hay C), hệ số khí động Ce, v.v.
+3. **Upload tài liệu tham khảo:** Tải lên tiêu chuẩn TCVN 2737:2023 (hoặc các trích lục liên quan), file thuyết minh tính toán mẫu đã được duyệt hoặc bảng tính mẫu.
+4. **Lưu kỹ năng:** Claude sẽ tự đóng gói các file thành một thư mục chuẩn hóa và lưu vào hệ thống của bạn.
+
+---
+
+#### Cấu trúc thư mục Kỹ năng (Skill Directory)
+Một Kỹ năng khi được tạo ra sẽ có cấu trúc thư mục như sau:
+\`\`\`text
+calculate-wind-loads/
+├── SKILL.md                           (chỉ dẫn chính + mô tả kỹ năng)
+├── references/
+│   ├── tcvn-2737-2023-wind.md         (định nghĩa phân vùng áp lực gió theo địa giới)
+│   └── terrain-roughness.md           (quy chuẩn xác định hệ số k(z) theo dạng địa hình A, B, C)
+├── assets/
+│   ├── calculation-report-template.docx (mẫu thuyết minh tính toán)
+│   └── wind-load-calculator.xlsx      (bảng tính Excel mẫu)
+└── scripts/
+    └── calculate_wind_pressure.py     (code python tự động hóa tính toán hệ số khí động và áp lực gió)
+\`\`\`
+
+---
+
+#### Case Study: Custom Skill "calculate-wind-loads"
+**Hội thoại cài đặt ban đầu:**
+- *User:* "Tôi muốn tạo một kỹ năng tính toán tải trọng gió theo TCVN 2737:2023."
+- *Claude:* "Rất sẵn lòng. Hãy giúp tôi hiểu quy trình của bạn: [chiều cao công trình, địa điểm, dạng địa hình, hệ số khí động...]"
+- *User (trả lời):* "Công trình cao 45m. Địa điểm tại Hà Nội (Vùng II-B, Wo = 0.95 kPa). Dạng địa hình B. Hệ số khí động Ce = +0.8 (mặt đón gió) và -0.5 (mặt khuất gió)."
+
+Lần tính toán tiếp theo, user chỉ cần tải lên file dữ liệu hình học tòa nhà Landmark Tower rồi gõ: "Tính toán tải trọng gió Landmark Tower". Claude tự so khớp kỹ năng → nạp tri thức tiêu chuẩn TCVN 2737:2023 → gọi script Python thực thi tính toán phân bố áp lực gió theo chiều cao và xuất file thuyết minh kết quả chuẩn chỉnh.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 7.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Building Custom Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Convert standard operating procedures (SOPs) into executable code sandboxes via conversation.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">The 4-Step Creation Pipeline</h3>
+  <div class="grid grid-cols-4 gap-2 pt-1 text-slate-700 text-xs">
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">1. Declare</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Tell Claude: "I want to create a skill for [workflow]."</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">2. Interview</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Answer Claude's questions about logic, tone, and goals.</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">3. Ingest</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Upload successful historical reports or templates.</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">4. Compile</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Save the generated packages into your Customize panel.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Anatomy of a Skill Package</h3>
+  <p class="text-slate-700 text-xs font-light">A Skill directory organizes procedural code, instructions, and templates:</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-violet-500/5 border border-violet-550/10 rounded-xl">
+      <h4 class="font-bold text-violet-900">SKILL.md</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Main instructions, constraints, and process flow directives.</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-555/10 rounded-xl">
+      <h4 class="font-bold text-emerald-900">assets/ & references/</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Templates (.docx, .xlsx) and background manuals (.md).</p>
+    </div>
+    <div class="p-3 bg-blue-500/5 border border-blue-555/10 rounded-xl">
+      <h4 class="font-bold text-blue-900">scripts/</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Executable code scripts (Python/JS) to automate math or reports.</p>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 7.2</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Thiết lập Custom Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Chuyển đổi các quy trình vận hành tiêu chuẩn (SOP) thành gói kỹ năng thực thi thông qua trò chuyện tự nhiên.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Quy trình 4 bước kiến tạo Kỹ năng</h3>
+  <div class="grid grid-cols-4 gap-2 pt-1 text-slate-700 text-xs">
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">1. Khai báo</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Nói với Claude: "Tôi muốn tạo một kỹ năng cho [tên nghiệp vụ]."</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">2. Phỏng vấn</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Trả lời các câu hỏi làm rõ logic, định dạng và mục tiêu.</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">3. Nạp mẫu</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Upload các file văn bản, template hoặc báo cáo mẫu đạt chuẩn.</p>
+    </div>
+    <div class="p-2 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-800">4. Đóng gói</h4>
+      <p class="text-[10px] text-slate-600 mt-1 font-light">Lưu gói kỹ năng vừa tạo vào tài khoản trong tab Customize.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Cấu trúc của một Gói Kỹ năng</h3>
+  <p class="text-slate-700 text-xs font-light">Một thư mục kỹ năng quản lý chặt chẽ các tài liệu bổ trợ và mã thực thi:</p>
+  <div class="grid grid-cols-3 gap-2.5 pt-1 text-slate-700 text-xs font-light">
+    <div class="p-3 bg-violet-500/5 border border-violet-550/10 rounded-xl">
+      <h4 class="font-bold text-violet-900">SKILL.md</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Hướng dẫn chính, các bước nghiệp vụ và điều kiện ràng buộc.</p>
+    </div>
+    <div class="p-3 bg-emerald-500/5 border border-emerald-555/10 rounded-xl">
+      <h4 class="font-bold text-emerald-900">assets/ & references/</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Các file biểu mẫu chuẩn (.xlsx, .docx) và hướng dẫn chi tiết (.md).</p>
+    </div>
+    <div class="p-3 bg-blue-500/5 border border-blue-555/10 rounded-xl">
+      <h4 class="font-bold text-blue-900">scripts/</h4>
+      <p class="text-[10px] text-slate-600 mt-1">Đoạn code lập trình (Python/JS) để tự động hóa các phép toán khó.</p>
+    </div>
+  </div>
+</div>`
+      ]
+    }
+  },
+  {
+    id: "claude-skills-execution",
+    title: {
+      en: "1.7.3. File Execution, Security, and Projects vs. Skills",
+      vi: "1.7.3. Thực thi file, Bảo mật và So sánh Projects vs. Skills"
+    },
+    content: {
+      en: `### File Execution, Security, and Projects vs. Skills
+Estimated time: 15 minutes
+
+#### File Execution — Working with Real Files
+Skills allow Claude to work with your actual files in a sandboxed environment. Upload slides, spreadsheets, or contracts, and Claude can:
+- Create slides based on data.
+- Perform calculations and analysis.
+- Generate formatted document versions.
+
+*Note: In Chat, Claude creates a new version of the document instead of editing the original file in place.*
+
+##### Requirement: Network Access Toggle
+To use these capabilities, allow Claude to access external data sources by toggling "Allow limited network access" on when prompted.
+
+---
+
+#### Security Considerations
+Skills can contain executable code. Use them thoughtfully.
+- **Safe Practices:** Only install custom Skills from trusted sources (your organization, verified developers). Anthropic's built-in Skills are thoroughly tested and maintained. Custom Skills you upload are private to your individual account.
+- **Red Flags When Installing Custom Skills:** Unknown sources or anonymous GitHub repositories; code containing obfuscated logic; network calls to external servers that are not clearly explained.
+
+---
+
+#### Skills vs. Projects — When to Use Which?
+Simple rule: **Projects store knowledge. Skills perform tasks.**
+
+| Feature | Projects (Knowledge Hubs) | Skills (Procedural Engines) |
+| :--- | :--- | :--- |
+| **Primary Purpose** | Store the **WHAT** (context, templates, guidelines) | Define the **HOW** (rules, workflow orders, actions) |
+| **Scope** | Shared across chats within a project container | Portable across environments (web, API, Claude Code) |
+| **Content** | Static PDFs, TXT, CSV, Google Drive links | Executable \`SKILL.md\`, code scripts, document templates |
+
+##### Combined Use Case:
+- **Project "Customer Hub"** contains customer profiles, transcripts, and account metrics.
+- **Custom Skill "customer-qbr-prep"** defines the process of generating QBR slides.
+- **Flow:** You start a chat in the Project, say "Prep QBR for Acme Corp," the skill triggers, pulls Acme Corp profile from the project knowledge, and outputs QBR slides.
+
+---
+
+#### Anti-patterns with Skills
+- **Creating too narrow skills:** 15 skills for 15 slight variations of the same task. Use parameters instead.
+- **Too generic skills:** A "write content" skill with no specific guidelines provides no extra value.
+- **Installing untrusted skills** without auditing their code.
+- **Confusing Skills with Projects:** Do not use a skill purely to store static reference PDFs.`,
+      vi: `### 1.7.3. Thực thi file, Bảo mật và So sánh Projects vs. Skills
+Thời gian ước tính: 15 phút
+
+#### Thực thi file — Làm việc với tài liệu thực tế
+Claude có khả năng tương tác trực tiếp với các file bạn gửi lên trong môi trường sandbox: đọc dữ liệu bảng tính, chèn thêm slide mới, gợi ý các chỉnh sửa trên file Word, trích xuất báo cáo PDF. Claude sẽ tạo ra một phiên bản mới của file để bạn tải về, giữ nguyên file gốc của bạn.
+
+*Yêu cầu:* Bạn cần bật tùy chọn "Allow limited network access" khi được nhắc để Claude có thể kết nối các nguồn lực tương tác bên ngoài.
+
+---
+
+#### Lưu ý về bảo mật (Security)
+Vì các kỹ năng có thể chạy code lập trình, bạn cần lưu ý:
+- **Thực hành an toàn:** Chỉ cài đặt Custom Skills từ các nguồn đáng tin cậy. Các kỹ năng có sẵn của Anthropic đã được kiểm duyệt nghiêm ngặt. Các kỹ năng bạn tự tạo là hoàn toàn riêng tư cho tài khoản của bạn.
+- **Dấu hiệu đáng ngờ (Red flags):** Kỹ năng từ GitHub không rõ nguồn gốc, chứa mã nguồn mã hóa hoặc đòi hỏi kết nối với server bên ngoài không rõ lý do.
+- *Lời khuyên:* Hãy bắt đầu với kỹ năng có sẵn của Anthropic hoặc kỹ năng bạn tự tạo cho mình.
+
+---
+
+#### Phân biệt Projects và Skills
+Quy tắc đơn giản: **Projects lưu trữ thông tin. Skills thực hiện quy trình.**
+
+| Tính năng | Projects (Kho thông tin) | Skills (Quy trình thực thi) |
+| :--- | :--- | :--- |
+| **Mục đích chính** | Lưu trữ cái **GÌ** (ngữ cảnh, file tài liệu, dữ liệu nền) | Định nghĩa làm **NHƯ THẾ NÀO** (các bước, quy chuẩn, hành động) |
+| **Phạm vi hoạt động** | Chỉ có giá trị trong không gian chat của dự án đó | Có thể mang đi chạy ở nhiều môi trường (web, API, Claude Code) |
+| **Dạng nội dung** | PDFs tĩnh, CSV, TXT, liên kết Google Drive | Thư mục gồm \`SKILL.md\`, code python/JS, file mẫu |
+
+*Sự kết hợp hoàn hảo:* Kỹ sư kết cấu tạo Project "Landmark Tower" chứa hồ sơ bản vẽ kiến trúc và khảo sát địa chất, kết hợp Custom Skill "calculate-wind-loads" để khi gõ "Tính toán tải trọng gió Landmark Tower", kỹ năng sẽ tự động lấy thông tin kích thước từ Project để tính toán và điền kết quả vào file thuyết minh mẫu.
+
+---
+
+#### Anti-patterns với Skills
+- ❌ **Tạo kỹ năng quá hẹp:** Tạo 15 kỹ năng riêng biệt cho 15 loại dầm khác nhau. Thay vào đó, hãy viết một kỹ năng tính dầm linh hoạt nhận tham số đầu vào.
+- ❌ **Kỹ năng quá chung chung:** Tạo kỹ năng "Thiết kế kết cấu" nhưng không có quy tắc, công thức hay dẫn chiếu tiêu chuẩn cụ thể sẽ không mang lại kết quả chính xác hơn Claude mặc định.
+- ❌ **Cài đặt kỹ năng trôi nổi trên internet** mà không rà soát mã nguồn code Python/JS chạy trong sandbox.
+- ❌ **Nhầm lẫn giữa Skills và Projects:** Tạo một kỹ năng chỉ để lưu trữ file PDF tiêu chuẩn xây dựng tĩnh thay vì lập dự án để lưu trữ.`
+    },
+    slides: {
+      en: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Lesson 7.3</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">File Execution, Security & Projects vs. Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Understand security sandboxing, network access, and the ultimate synergy of WHAT vs. HOW.</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Projects vs. Skills</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">📂 Projects (The WHAT)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Information container. Holds guidelines, client history, specs, and specific document archives.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">⚙️ Skills (The HOW)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Procedural engine. Holds the workflow steps, scripts, and template output generation engines.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Security Rules of Engagement</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-emerald-50/5 border border-emerald-250/20 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Trusted Zone</h4>
+      <ul class="list-disc pl-4 mt-1 text-[10px] text-slate-600 space-y-0.5">
+        <li>Official Anthropic Built-ins.</li>
+        <li>Custom Skills created by yourself.</li>
+        <li>Admin-approved enterprise folders.</li>
+      </ul>
+    </div>
+    <div class="p-3 bg-red-50/5 border border-red-250/20 rounded-xl">
+      <h4 class="font-bold text-red-850">⚠️ Risk Zone (Red Flags)</h4>
+      <ul class="list-disc pl-4 mt-1 text-[10px] text-slate-655 space-y-0.5">
+        <li>Obfuscated code/scripts.</li>
+        <li>Unverified GitHub repositories.</li>
+        <li>Unnecessary external network requests.</li>
+      </ul>
+    </div>
+  </div>
+</div>`
+      ],
+      vi: [
+        `<div class="text-center space-y-4 font-sans">
+  <div class="inline-flex items-center gap-2 rounded-full border border-amber-600/10 bg-amber-500/5 px-4 py-1.5 text-xs font-bold text-amber-700 uppercase tracking-widest">Bài học 7.3</div>
+  <h2 class="text-2xl md:text-3xl font-black text-slate-800 leading-tight">Thực thi, Bảo mật & So sánh Projects vs. Skills</h2>
+  <p class="text-slate-655 max-w-md mx-auto font-light text-sm md:text-base">Nắm rõ cơ chế chạy thử nghiệm an toàn, phân biệt giữa lưu trữ tri thức (Cái gì) và thực thi quy trình (Thế nào).</p>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">So sánh Projects vs. Skills</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-750 pt-1">
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">📂 Projects (Cái GÌ)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Nơi lưu trữ thông tin nền, guideline, lịch sử tài liệu, specs và ghi chú trao đổi của khách hàng.</p>
+    </div>
+    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+      <h4 class="font-bold text-slate-900">⚙️ Skills (Làm THẾ NÀO)</h4>
+      <p class="text-[11px] text-slate-600 mt-1">Đóng gói quy trình, các bước hành động, đoạn code tính toán và biểu mẫu xuất file đầu ra.</p>
+    </div>
+  </div>
+</div>`,
+        `<div class="space-y-4 font-sans">
+  <h3 class="text-lg md:text-xl font-bold text-slate-800 border-b border-black/5 pb-2">Nguyên tắc Bảo mật Kỹ năng</h3>
+  <div class="grid grid-cols-2 gap-4 text-xs font-light text-slate-700 pt-1">
+    <div class="p-3 bg-emerald-50/5 border border-emerald-250/20 rounded-xl">
+      <h4 class="font-bold text-emerald-850">✅ Vùng An toàn</h4>
+      <ul class="list-disc pl-4 mt-1 text-[10px] text-slate-600 space-y-0.5">
+        <li>Các Kỹ năng mặc định của Anthropic.</li>
+        <li>Kỹ năng tùy chỉnh do chính bạn viết.</li>
+        <li>Kho tri thức được Admin phê duyệt.</li>
+      </ul>
+    </div>
+    <div class="p-3 bg-red-50/5 border border-red-250/20 rounded-xl">
+      <h4 class="font-bold text-red-850">⚠️ Vùng Cảnh giác (Red flags)</h4>
+      <ul class="list-disc pl-4 mt-1 text-[10px] text-slate-655 space-y-0.5">
+        <li>Mã lập trình bị mã hóa khó hiểu.</li>
+        <li>Repository trôi nổi không rõ nguồn gốc.</li>
+        <li>Yêu cầu gọi mạng ngoài bất thường.</li>
+      </ul>
+    </div>
+  </div>
+</div>`
+      ]
+    }
+  }
+];
